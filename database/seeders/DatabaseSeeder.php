@@ -1,0 +1,28 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        User::create([
+            'name' => 'Admin',
+            'email' => 'admin@gmail.com',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+        ]);
+
+        $this->call([
+            JurusanSeeder::class,
+            DosenSeeder::class,
+            MahasiswaSeeder::class,
+            MatkulSeeder::class,
+            KelasSeeder::class,
+        ]);
+    }
+}
